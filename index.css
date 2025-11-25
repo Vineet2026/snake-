@@ -1,0 +1,390 @@
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+}
+:root {
+  /* colors */
+  --bg-primary-color: #950075;
+  --snake-color: #ba0ad9;
+  /* --snake-image : url(snake.png.png); */
+  --food-color: #ff0000;
+  --border-primary-color: #340027;
+  /* space */
+  --space-sm: 8px;
+  --space-mb: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+  --space-3xl: 48px;
+  /* border radius */
+  --border-radius-xs: 4px;
+  --border-radius-sm: 8px;
+  --border-radius-mb: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 20px;
+  --border-radius-2xl: 24px;
+  --border-radious-3xl: 32px;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+html {
+  background-color: var(--bg-primary-color);
+  color: rgb(223, 208, 208);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+main,
+section {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.infos {
+  width: 100%;
+  display: flex;
+
+  justify-content: space-between;
+  padding: 10px 20px;
+}
+section {
+  padding: var(--space-2xl);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* background-color: #340027; */
+}
+.info {
+  padding: var(--space-sm) var(--space-mb);
+  border: 2px solid black;
+  border-radius: var(--border-radius-sm);
+}
+.box {
+  border: 2px solid black;
+  flex-grow: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
+  grid-template-rows: repeat(auto-fill, minmax(30px, 1fr));
+  overflow: hidden;
+}
+.block {
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid #33052b;
+}
+.snake {
+  background-color: var(--snake-color);
+}
+.food {
+  background-color: var(--food-color);
+}
+.fill{
+  background-color: var(--snake-color);
+}
+.food{
+  background-color: var(--food-color);
+}
+
+
+/* Game Over Container */
+.gameover {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border: 2px solid #e94560;
+  animation: slideIn 0.5s ease-out;
+  z-index: 1000;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.gameover h5 {
+  color: #e94560;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(233, 69, 96, 0.8);
+    transform: scale(1.05);
+  }
+}
+
+/* Button Styles */
+.gameover button {
+  padding: 12px 30px;
+  margin: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Restart Button */
+.gameover .restart {
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+}
+
+.gameover .restart:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 212, 255, 0.6);
+  background: linear-gradient(135deg, #00e5ff 0%, #00aaff 100%);
+}
+
+.gameover .restart:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 212, 255, 0.4);
+}
+
+/* Quit Button */
+.gameover .quit {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.gameover .quit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+  background: linear-gradient(135deg, #ff7c7c 0%, #ff4444 100%);
+}
+
+.gameover .quit:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(255, 107, 107, 0.4);
+}
+
+/* Ripple Effect on Click */
+.gameover button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.gameover button:active::before {
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  to {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+/* Start Game Container */
+.model {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #0f3460 100%);
+  padding: 50px 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+  border: 3px solid #00d4ff;
+  animation: fadeInScale 0.6s ease-out;
+  z-index: 999;
+  backdrop-filter: blur(20px);
+  
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* H4 Title Styling */
+.model h4 {
+  color: #00d4ff;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.8),
+               0 0 40px rgba(0, 212, 255, 0.4);
+  letter-spacing: 3px;
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.8),
+                 0 0 40px rgba(0, 212, 255, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(0, 212, 255, 1),
+                 0 0 60px rgba(0, 212, 255, 0.6);
+    transform: scale(1.02);
+  }
+}
+
+/* START Button */
+.START {
+  position: relative;
+  padding: 15px 50px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+  border: 2px solid #00d4ff;
+  border-radius: 50px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.START:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(0, 212, 255, 0.8),
+              inset 0 0 20px rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #00e5ff 0%, #00aaff 100%);
+}
+
+.START:active {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(0, 212, 255, 0.6);
+}
+
+/* Blob Animation */
+.c-button__blobs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -1;
+}
+
+.c-button__blobs > div {
+  position: absolute;
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 100%;
+}
+
+.c-button__blobs > div:nth-child(1) {
+  width: 40px;
+  height: 40px;
+  bottom: 10%;
+  left: 5%;
+  animation: blob 7s infinite;
+}
+
+.c-button__blobs > div:nth-child(2) {
+  width: 30px;
+  height: 30px;
+  bottom: 5%;
+  right: 10%;
+  animation: blob 7s infinite;
+  animation-delay: 2s;
+}
+
+.c-button__blobs > div:nth-child(3) {
+  width: 35px;
+  height: 35px;
+  right: 5%;
+  bottom: 15%;
+  animation: blob 7s infinite;
+  animation-delay: 4s;
+}
+
+@keyframes blob {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  25% {
+    transform: translate(20px, -20px) scale(1.1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-20px, 20px) scale(0.9);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translate(20px, 20px) scale(1.05);
+    opacity: 0.7;
+  }
+}
+
+/* Button Ripple Effect */
+.START::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.START:active::before {
+  animation: buttonRipple 0.6s ease-out;
+}
+
+@keyframes buttonRipple {
+  to {
+    width: 400px;
+    height: 400px;
+    opacity: 0;
+  }
+}
+.gameover{
+  display: none;
+}
